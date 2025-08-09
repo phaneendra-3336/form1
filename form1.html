@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration Form1</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(120deg, #e0f7fa, #ffffff);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .Registration-form {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      max-width: 400px;
+      width: 100%;
+    }
+
+    .title h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #00796b;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      font-size: 14px;
+    }
+
+    .input-group input:focus {
+      border-color: #00796b;
+      box-shadow: 0 0 5px rgba(0, 121, 107, 0.3);
+      outline: none;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background: #00796b;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button[type="submit"]:hover {
+      background: #004d40;
+    }
+
+    /* #output {
+      margin-top: 25px;
+      padding: 15px;
+      border: 2px solid #388e3c;
+      border-radius: 10px;
+      background-color: #e8f5e9;
+      color: #2e7d32;
+      font-size: 14px;
+    } */
+
+
+    /* h3 {
+      margin-bottom: 10px;
+      font-size: 18px;
+    } */
+  </style>
+</head>
+
+<body>
+  <form id="forms" class="Registration-form" onsubmit="return validateForm()">
+    <div class="title">
+      <h1>Registration Form</h1>
+    </div>
+
+    <div class="input-group">
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="Enter your full name">
+    </div>
+
+    <div class="input-group">
+      <label for="email">E-mail</label>
+      <input type="email" id="email" placeholder="Enter your email">
+    </div>
+
+    <div class="input-group">
+      <label for="phone">Phone</label>
+      <input type="tel" id="phone" placeholder="Enter your phone number">
+    </div>
+
+    <div class="input-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Create a strong password">
+    </div>
+
+    <div class="input-group">
+      <label for="confirmPassword">Confirm Password</label>
+      <input type="password" id="confirmPassword" placeholder="Re-enter your password">
+    </div>
+
+    <button type="submit" id="submit">Submit</button>
+    <div id="output"></div>
+
+  </form>
+
+  <script>
+    const passwordInput = document.getElementById("password");
+    const confirmPasswords = document.getElementById("confirmPassword");
+
+    passwordInput.addEventListener("input", function () {
+      const length = passwordInput.value.length;
+
+      if (length === 5) {
+        passwordInput.style.color = "yellow";
+      } else if (length === 8) {
+        passwordInput.style.color = "orange"; 
+      } else if (length ==16) {
+        passwordInput.style.color = "green";
+      } else {
+        passwordInput.style.color = "black";
+      }
+    });
+
+    confirmPasswords.addEventListener("input", function () {
+      const length = confirmPasswords.value.length;
+
+      if (length === 5) {
+        confirmPasswords.style.color = "yellow";
+      } else if (length === 8) {
+        confirmPasswords.style.color = "orange";
+      } else if (length ==16) {
+        confirmPasswords.style.color = "green";
+      } else {
+        confirmPasswords.style.color = "black";
+      }
+    });
+
+
+
+   function validateForm() {
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const confirmPassword = document.getElementById("confirmPassword").value.trim();
+
+  if (!name || !email || !phone || !password || !confirmPassword) {
+    alert("All fields are required");
+    return false;
+  }
+
+  if (password !== confirmPassword) {
+    alert("Passwords do not match");
+    return false;
+  }
+
+  const passwordreg = /^[A-Z][A-Za-z\d@$!%*?&]{7,15}$/;
+  const hasSpecialChar = /[@$!%*?&]/.test(password);
+  const hasNumber = /\d/.test(password);
+
+  if (!passwordreg.test(password) || !hasSpecialChar || !hasNumber) {
+    alert("Password must be 8-16 characters long, start with a capital letter, and include at least one special character and one number.");
+    return false;
+  }
+
+  // ✅ These lines now execute before returning
+  localStorage.setItem("name", name);
+  localStorage.setItem("email", email);
+  localStorage.setItem("phone", phone);
+  localStorage.setItem("password", password);
+
+  sessionStorage.setItem("name", name);
+  sessionStorage.setItem("email", email);
+  sessionStorage.setItem("phone", phone);
+  sessionStorage.setItem("password", password);
+
+  alert("Registration Successful!");
+  window.location.href = "login1.html"; 
+  // document.getElementById("forms").reset();
+  return false; // You can return false to prevent form submission (if no redirect is needed)
+}
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>User Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(120deg, #ffffff, #e0f7fa);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .dashboard {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .dashboard h2 {
+      text-align: center;
+      color: #00796b;
+      margin-bottom: 25px;
+    }
+
+    .info {
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    .info strong {
+      color: #004d40;
+    }
+
+    .logout-btn {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #d32f2f;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .logout-btn:hover {
+      background: #b71c1c;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <h2>Welcome, <span id="name">User</span></h2>
+    <div class="info"><strong>Email:</strong> <span id="email"></span></div>
+    <div class="info"><strong>Phone:</strong> <span id="phone"></span></div>
+    <div class="info"><strong>Password:</strong> <span id="password"></span></div>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+
+  <script>
+    // Fetch from sessionStorage first, fallback to localStorage
+    const name = sessionStorage.getItem("name") || localStorage.getItem("name");
+    const email = sessionStorage.getItem("email") || localStorage.getItem("email");
+    const phone = sessionStorage.getItem("phone") || localStorage.getItem("phone");
+    const password = sessionStorage.getItem("password") || localStorage.getItem("password");
+
+    // Display in dashboard
+    document.getElementById("name").textContent = name || "User";
+    document.getElementById("email").textContent = email || "Not available";
+    document.getElementById("phone").textContent = phone || "Not available";
+    document.getElementById("password").textContent = password || "Not available";
+
+    // Optional: Logout button clears session and redirects
+    function logout() {
+      sessionStorage.clear();
+      alert("Logged out!");
+      window.location.href = "login1.html"; 
+    }
+
+      </script>
+</body>
+</html>
